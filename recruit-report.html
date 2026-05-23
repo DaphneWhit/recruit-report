@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH传媒 · 招聘工作日报</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2a;
+      --accent: #ff4d6d;
+      --accent2: #7b2ff7;
+      --text: #f0f0f5;
+      --muted: #6b6b80;
+      --card: #15151f;
+      --green: #00c896;
+      --yellow: #ffd700;
+      --red: #ff4d6d;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: 18px; font-weight: 800; }
+    .nav-logo span { color: var(--accent); }
+    .nav-info { font-size: 13px; color: var(--muted); }
+
+    .hero {
+      padding: 100px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -10%;
+      width: 60%;
+      height: 120%;
+      background: radial-gradient(ellipse, rgba(123,47,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #ff4d6d 0%, #7b2ff7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle { font-size: 14px; color: var(--muted); position: relative; }
+    .hero-date {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .glow-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    }
+
+    section { padding: 48px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    /* ── KPI CARDS ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .kpi-card:hover { border-color: rgba(255,77,109,0.3); transform: translateY(-2px); }
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--text);
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+    .kpi-value.green { color: var(--green); }
+    .kpi-value.red { color: var(--red); }
+    .kpi-value.yellow { color: var(--yellow); }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* score badge */
+    .score-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .score-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .score-formula {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .score-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .score-item span { color: var(--text); font-weight: 700; }
+    .score-total {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #ff4d6d, #7b2ff7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .score-right { text-align: right; }
+    .score-total-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── FORM ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select option { background: var(--card); }
+
+    .form-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .form-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    /* ── COUNTER INPUT ── */
+    .counter-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .counter-row:last-child { border-bottom: none; }
+    .counter-label { font-size: 14px; font-weight: 600; }
+    .counter-controls { display: flex; align-items: center; gap: 12px; }
+    .counter-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .counter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .counter-btn.minus:hover { border-color: var(--red); color: var(--red); }
+    .counter-value {
+      font-size: 24px;
+      font-weight: 800;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* ── ENTRY TABLE ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .data-table .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+    .tag-tech { background: rgba(0,150,255,0.12); color: #66b3ff; }
+    .tag-ops { background: rgba(0,200,150,0.12); color: var(--green); }
+    .tag-bd { background: rgba(255,200,0,0.1); color: var(--yellow); }
+    .tag-game { background: rgba(123,47,247,0.12); color: #a78bfa; }
+    .tag-agent { background: rgba(255,77,109,0.12); color: var(--accent); }
+
+    .salary-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .submit-hint { font-size: 13px; color: var(--muted); }
+    .submit-btn {
+      background: linear-gradient(135deg, #ff4d6d, #7b2ff7);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,77,109,0.3); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── SUCCESS ── */
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ── SUMMARY CHART ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .summary-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .summary-list { display: flex; flex-direction: column; gap: 8px; }
+    .summary-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .summary-list-item .name { color: var(--muted); }
+    .summary-list-item .val { font-weight: 700; font-size: 14px; }
+    .bar-fill {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .bar-fill-inner {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.5s;
+    }
+
+    /* ── FILTER TAG ── */
+    .filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,77,109,0.1);
+      border: 1px solid rgba(255,77,109,0.25);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ── ACTIONS ── */
+    .action-btns {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .action-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    footer {
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CH<span>传媒</span> · 招聘日报</div>
+  <div class="nav-info" id="navDate"></div>
+</nav>
+
+<section class="hero">
+  <h1>招聘工作<span class="gradient-text">日报</span></h1>
+  <p class="subtitle">CH传媒 · 人效追踪系统 v1.0</p>
+  <div class="hero-date" id="heroDate"></div>
+</section>
+
+<div class="glow-divider"></div>
+
+<section class="container">
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-value" id="kpi沟通">0</div>
+      <div class="kpi-label">沟通人选数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value" id="kpi筛选">0</div>
+      <div class="kpi-label">筛选符合数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value green" id="kpi推荐">0</div>
+      <div class="kpi-label">推荐简历数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value yellow" id="kpi面试">0</div>
+      <div class="kpi-label">当日面试数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value green" id="kpi通过">0</div>
+      <div class="kpi-label">面试通过数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value red" id="kpi入职">0</div>
+      <div class="kpi-label">当日入职数</div>
+    </div>
+  </div>
+
+  <!-- Score -->
+  <div class="score-bar">
+    <div class="score-left">
+      <div class="score-formula">
+        <div class="score-item">沟通 <span id="score1">0</span>×1</div>
+        <div class="score-item">筛选 <span id="score2">0</span>×2</div>
+        <div class="score-item">推荐 <span id="score3">0</span>×3</div>
+        <div class="score-item">面试通过 <span id="score4">0</span>×8</div>
+        <div class="score-item">入职 <span id="score5">0</span>×15</div>
+      </div>
+    </div>
+    <div class="score-right">
+      <div class="score-total-label">综合评分</div>
+      <div class="score-total" id="totalScore">0</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('input')">📝 填写日报</button>
+    <button class="tab-btn" onclick="switchTab('entry')">📋 入职明细</button>
+    <button class="tab-btn" onclick="switchTab('resigned')">🚪 离职明细</button>
+    <button class="tab-btn" onclick="switchTab('detail')">📊 岗位分布</button>
+  </div>
+
+  <!-- INPUT TAB -->
+  <div class="tab-panel active" id="tab-input">
+    <div class="form-section">
+      <div class="form-section-title">📊 今日招聘数据</div>
+      <div class="counter-group">
+        <div class="counter-row">
+          <div class="counter-label">今日沟通总人数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('沟通',-1)">−</button>
+            <div class="counter-value" id="cnt沟通">0</div>
+            <button class="counter-btn" onclick="counter('沟通',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div class="counter-label">筛选符合人数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('筛选',-1)">−</button>
+            <div class="counter-value" id="cnt筛选">0</div>
+            <button class="counter-btn" onclick="counter('筛选',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div class="counter-label">推荐简历份数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('推荐',-1)">−</button>
+            <div class="counter-value" id="cnt推荐">0</div>
+            <button class="counter-btn" onclick="counter('推荐',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div class="counter-label">当日面试数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('面试',-1)">−</button>
+            <div class="counter-value" id="cnt面试">0</div>
+            <button class="counter-btn" onclick="counter('面试',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div class="counter-label">面试通过份数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('通过',-1)">−</button>
+            <div class="counter-value" id="cnt通过">0</div>
+            <button class="counter-btn" onclick="counter('通过',1)">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div class="counter-label">当日入职人数</div>
+          <div class="counter-controls">
+            <button class="counter-btn minus" onclick="counter('入职',-1)">−</button>
+            <div class="counter-value" id="cnt入职">0</div>
+            <button class="counter-btn" onclick="counter('入职',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">📝 今日沟通人选（选填）</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>人选姓名</label>
+          <input type="text" id="候选姓名" placeholder="输入姓名">
+        </div>
+        <div class="form-group">
+          <label>岗位类别</label>
+          <select id="候选岗位类别">
+            <option value="">选择类别</option>
+            <option>初级</option>
+            <option>一类</option>
+            <option>二类</option>
+            <option>三类</option>
+            <option>四类</option>
+            <option>五类</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>部门分布</label>
+          <select id="候选部门">
+            <option value="">选择部门</option>
+            <option>技术中心</option>
+            <option>运营中心</option>
+            <option>渠道中心</option>
+            <option>商务中心</option>
+            <option>游戏平台</option>
+            <option>效能中心</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>渠道来源</label>
+          <select id="候选渠道">
+            <option value="">选择渠道</option>
+            <option>tg/fb等社招</option>
+            <option>国外网站</option>
+            <option>国内网站</option>
+            <option>员工介绍</option>
+            <option>代理推荐</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>备注（选填）</label>
+          <textarea id="候选备注" placeholder="简要记录今日沟通内容或关键进展"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <div class="submit-hint">数据将保存至本地存储</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="success-msg" id="successMsg">✅ 提交成功</div>
+        <button class="submit-btn" onclick="submitReport()">提交日报 ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRY TAB -->
+  <div class="tab-panel" id="tab-entry">
+    <div class="action-btns">
+      <button class="action-btn" onclick="switchTab('input')">➕ 新增入职</button>
+      <button class="action-btn" onclick="exportEntry()">📥 导出</button>
+      <button class="action-btn danger" onclick="clearEntry()">🗑 清空</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="entryTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>姓名</th>
+            <th>岗位</th>
+            <th>薪资</th>
+            <th>来源</th>
+            <th>部门</th>
+            <th>分值</th>
+            <th>上岗日期</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="entryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="form-section" style="margin-top:24px;">
+      <div class="form-section-title">➕ 新增进职人员</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>姓名 *</label>
+          <input type="text" id="entryName" placeholder="输入姓名">
+        </div>
+        <div class="form-group">
+          <label>岗位 *</label>
+          <input type="text" id="entryPosition" placeholder="输入岗位">
+        </div>
+        <div class="form-group">
+          <label>薪资 (CNY)</label>
+          <input type="text" id="entrySalary" placeholder="如：20-30K">
+        </div>
+        <div class="form-group">
+          <label>来源</label>
+          <select id="entrySource">
+            <option value="">选择来源</option>
+            <option>tg/fb等社招</option>
+            <option>国外网站</option>
+            <option>国内网站</option>
+            <option>员工介绍</option>
+            <option>代理推荐</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>部门</label>
+          <select id="entryDept">
+            <option value="">选择部门</option>
+            <option>技术中心</option>
+            <option>运营中心</option>
+            <option>渠道中心</option>
+            <option>商务中心</option>
+            <option>游戏平台</option>
+            <option>效能中心</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>分值</label>
+          <input type="number" id="entryScore" placeholder="默认15" value="15">
+        </div>
+        <div class="form-group">
+          <label>上岗日期</label>
+          <input type="date" id="entryDate">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button class="submit-btn" style="width:100%;" onclick="addEntry()">新增入库 ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESIGNED TAB -->
+  <div class="tab-panel" id="tab-resigned">
+    <div class="action-btns">
+      <button class="action-btn" onclick="exportResigned()">📥 导出</button>
+      <button class="action-btn danger" onclick="clearResigned()">🗑 清空</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="resignedTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>姓名</th>
+            <th>岗位</th>
+            <th>薪资</th>
+            <th>来源</th>
+            <th>部门</th>
+            <th>分值</th>
+            <th>上岗日期</th>
+            <th>离职日期</th>
+            <th>流失原因</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="resignedBody"></tbody>
+      </table>
+    </div>
+
+    <div class="form-section" style="margin-top:24px;">
+      <div class="form-section-title">➕ 登记离职</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>姓名 *</label>
+          <input type="text" id="resignName" placeholder="输入姓名">
+        </div>
+        <div class="form-group">
+          <label>岗位</label>
+          <input type="text" id="resignPosition" placeholder="输入岗位">
+        </div>
+        <div class="form-group">
+          <label>薪资</label>
+          <input type="text" id="resignSalary" placeholder="如：20-30K">
+        </div>
+        <div class="form-group">
+          <label>来源</label>
+          <select id="resignSource">
+            <option value="">选择来源</option>
+            <option>tg/fb等社招</option>
+            <option>国外网站</option>
+            <option>国内网站</option>
+            <option>员工介绍</option>
+            <option>代理推荐</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>部门</label>
+          <select id="resignDept">
+            <option value="">选择部门</option>
+            <option>技术中心</option>
+            <option>运营中心</option>
+            <option>渠道中心</option>
+            <option>商务中心</option>
+            <option>游戏平台</option>
+            <option>效能中心</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>分值</label>
+          <input type="number" id="resignScore" placeholder="默认15" value="15">
+        </div>
+        <div class="form-group">
+          <label>上岗日期</label>
+          <input type="date" id="resignEntryDate">
+        </div>
+        <div class="form-group">
+          <label>离职日期</label>
+          <input type="date" id="resignDate">
+        </div>
+        <div class="form-group">
+          <label>流失原因</label>
+          <select id="resignReason">
+            <option value="">选择原因</option>
+            <option>行业性质流失</option>
+            <option>薪酬绩效流失</option>
+            <option>工作时间流失</option>
+            <option>视频面试流失</option>
+            <option>其他原因流失</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button class="submit-btn" style="width:100%;" onclick="addResigned()">登记离职 ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL TAB -->
+  <div class="tab-panel" id="tab-detail">
+    <div class="form-grid" style="margin-bottom:24px;">
+      <div class="form-group">
+        <label>筛选：部门</label>
+        <select id="filterDept" onchange="renderDetail()">
+          <option value="">全部部门</option>
+          <option>技术中心</option>
+          <option>运营中心</option>
+          <option>渠道中心</option>
+          <option>商务中心</option>
+          <option>游戏平台</option>
+          <option>效能中心</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>筛选：渠道</label>
+        <select id="filterChannel" onchange="renderDetail()">
+          <option value="">全部渠道</option>
+          <option>tg/fb等社招</option>
+          <option>国外网站</option>
+          <option>国内网站</option>
+          <option>员工介绍</option>
+          <option>代理推荐</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="summary-grid" id="detailGrid"></div>
+
+    <div style="margin-top:24px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>岗位</th>
+            <th>类别</th>
+            <th>部门</th>
+            <th>渠道</th>
+            <th>薪资</th>
+            <th>分值</th>
+            <th>上岗日期</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <p>CH传媒 · 招聘工作日报系统 · 数据本地存储</p>
+</footer>
+
+<script>
+const STORE_KEY = 'ch_recruit_daily_v1';
+
+// ── INIT ──
+const today = new Date();
+const dateStr = today.toISOString().split('T')[0];
+document.getElementById('navDate').textContent = dateStr;
+document.getElementById('heroDate').textContent = `📅 ${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日`;
+
+const state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"counts":{},"entry":[],"resigned":[],"logs":[]}');
+if (!state.counts) state.counts = {};
+if (!state.entry) state.entry = [];
+if (!state.resigned) state.resigned = [];
+if (!state.logs) state.logs = [];
+
+syncUI();
+
+// ── COUNTER ──
+function counter(key, delta) {
+  const map = { 沟通:'沟通', 筛选:'筛选', 推荐:'推荐', 面试:'面试', 通过:'通过', 入职:'入职' };
+  const k = map[key];
+  state.counts[k] = Math.max(0, (state.counts[k] || 0) + delta);
+  syncUI();
+}
+
+function syncUI() {
+  const c = state.counts;
+  const cnt = (k) => c[k] || 0;
+
+  document.getElementById('kpi沟通').textContent = cnt('沟通');
+  document.getElementById('kpi筛选').textContent = cnt('筛选');
+  document.getElementById('kpi推荐').textContent = cnt('推荐');
+  document.getElementById('kpi面试').textContent = cnt('面试');
+  document.getElementById('kpi通过').textContent = cnt('通过');
+  document.getElementById('kpi入职').textContent = cnt('入职');
+
+  document.getElementById('cnt沟通').textContent = cnt('沟通');
+  document.getElementById('cnt筛选').textContent = cnt('筛选');
+  document.getElementById('cnt推荐').textContent = cnt('推荐');
+  document.getElementById('cnt面试').textContent = cnt('面试');
+  document.getElementById('cnt通过').textContent = cnt('通过');
+  document.getElementById('cnt入职').textContent = cnt('入职');
+
+  const s1 = cnt('沟通') * 1;
+  const s2 = cnt('筛选') * 2;
+  const s3 = cnt('推荐') * 3;
+  const s4 = cnt('通过') * 8;
+  const s5 = cnt('入职') * 15;
+  const total = s1 + s2 + s3 + s4 + s5;
+
+  document.getElementById('score1').textContent = cnt('沟通');
+  document.getElementById('score2').textContent = cnt('筛选');
+  document.getElementById('score3').textContent = cnt('推荐');
+  document.getElementById('score4').textContent = cnt('通过');
+  document.getElementById('score5').textContent = cnt('入职');
+  document.getElementById('totalScore').textContent = total;
+}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+// ── SUBMIT ──
+function submitReport() {
+  const c = state.counts;
+  const log = {
+    date: dateStr,
+    counts: Object.assign({}, c),
+    candidate: {
+      name: document.getElementById('候选姓名').value,
+      category: document.getElementById('候选岗位类别').value,
+      dept: document.getElementById('候选部门').value,
+      channel: document.getElementById('候选渠道').value,
+      note: document.getElementById('候选备注').value
+    }
+  };
+  state.logs.push(log);
+  saveState();
+
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'flex';
+  setTimeout(() => msg.style.display = 'none', 3000);
+
+  // reset
+  document.getElementById('候选姓名').value = '';
+  document.getElementById('候选岗位类别').value = '';
+  document.getElementById('候选部门').value = '';
+  document.getElementById('候选渠道').value = '';
+  document.getElementById('候选备注').value = '';
+}
+
+// ── ENTRY ──
+function addEntry() {
+  const name = document.getElementById('entryName').value.trim();
+  const position = document.getElementById('entryPosition').value.trim();
+  if (!name || !position) { alert('姓名和岗位必填'); return; }
+  const entry = {
+    id: Date.now(),
+    name,
+    position,
+    salary: document.getElementById('entrySalary').value,
+    source: document.getElementById('entrySource').value,
+    dept: document.getElementById('entryDept').value,
+    score: parseInt(document.getElementById('entryScore').value) || 15,
+    date: document.getElementById('entryDate').value || dateStr
+  };
+  state.entry.push(entry);
+  saveState();
+  renderEntry();
+  document.getElementById('entryName').value = '';
+  document.getElementById('entryPosition').value = '';
+  document.getElementById('entrySalary').value = '';
+  document.getElementById('entrySource').value = '';
+  document.getElementById('entryDept').value = '';
+  document.getElementById('entryScore').value = '15';
+  document.getElementById('entryDate').value = '';
+}
+
+function renderEntry() {
+  const tbody = document.getElementById('entryBody');
+  if (!state.entry.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:32px;">暂无入职记录</td></tr>';
+    return;
+  }
+  tbody.innerHTML = state.entry.map((e,i) => {
+    const deptTag = deptTagHtml(e.dept);
+    const salary = e.salary ? `<span class="salary-tag">${e.salary}</span>` : '-';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><b>${e.name}</b></td>
+      <td>${e.position}</td>
+      <td>${salary}</td>
+      <td>${e.source || '-'}</td>
+      <td>${deptTag}</td>
+      <td>${e.score}</td>
+      <td>${e.date}</td>
+      <td><button class="action-btn danger" onclick="removeEntry(${e.id})">删除</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function removeEntry(id) {
+  if (!confirm('确认删除？')) return;
+  state.entry = state.entry.filter(e => e.id !== id);
+  saveState();
+  renderEntry();
+  renderDetail();
+}
+
+function clearEntry() {
+  if (!confirm('确认清空所有入职记录？')) return;
+  state.entry = [];
+  saveState();
+  renderEntry();
+  renderDetail();
+}
+
+function exportEntry() {
+  const csv = ['姓名,岗位,薪资,来源,部门,分值,上岗日期'];
+  state.entry.forEach(e => csv.push(`${e.name},${e.position},${e.salary},${e.source},${e.dept},${e.score},${e.date}`));
+  downloadCSV(csv.join('\n'), '入职明细.csv');
+}
+
+// ── RESIGNED ──
+function addResigned() {
+  const name = document.getElementById('resignName').value.trim();
+  if (!name) { alert('姓名必填'); return; }
+  const r = {
+    id: Date.now(),
+    name,
+    position: document.getElementById('resignPosition').value,
+    salary: document.getElementById('resignSalary').value,
+    source: document.getElementById('resignSource').value,
+    dept: document.getElementById('resignDept').value,
+    score: parseInt(document.getElementById('resignScore').value) || 15,
+    entryDate: document.getElementById('resignEntryDate').value,
+    resignDate: document.getElementById('resignDate').value || dateStr,
+    reason: document.getElementById('resignReason').value
+  };
+  state.resigned.push(r);
+  saveState();
+  renderResigned();
+  document.getElementById('resignName').value = '';
+  document.getElementById('resignPosition').value = '';
+}
+
+function renderResigned() {
+  const tbody = document.getElementById('resignedBody');
+  if (!state.resigned.length) {
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:32px;">暂无离职记录</td></tr>';
+    return;
+  }
+  tbody.innerHTML = state.resigned.map((r,i) => {
+    const deptTag = deptTagHtml(r.dept);
+    const salary = r.salary ? `<span class="salary-tag">${r.salary}</span>` : '-';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><b>${r.name}</b></td>
+      <td>${r.position}</td>
+      <td>${salary}</td>
+      <td>${r.source || '-'}</td>
+      <td>${deptTag}</td>
+      <td>${r.score}</td>
+      <td>${r.entryDate || '-'}</td>
+      <td>${r.resignDate}</td>
+      <td>${r.reason || '-'}</td>
+      <td><button class="action-btn danger" onclick="removeResigned(${r.id})">删除</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function removeResigned(id) {
+  state.resigned = state.resigned.filter(r => r.id !== id);
+  saveState();
+  renderResigned();
+}
+
+function clearResigned() {
+  if (!confirm('确认清空所有离职记录？')) return;
+  state.resigned = [];
+  saveState();
+  renderResigned();
+}
+
+function exportResigned() {
+  const csv = ['姓名,岗位,薪资,来源,部门,分值,上岗日期,离职日期,流失原因'];
+  state.resigned.forEach(r => csv.push(`${r.name},${r.position},${r.salary},${r.source},${r.dept},${r.score},${r.entryDate},${r.resignDate},${r.reason}`));
+  downloadCSV(csv.join('\n'), '离职明细.csv');
+}
+
+// ── DETAIL ──
+function renderDetail() {
+  const deptFilter = document.getElementById('filterDept').value;
+  const channelFilter = document.getElementById('filterChannel').value;
+  const depts = ['技术中心','运营中心','渠道中心','商务中心','游戏平台','效能中心'];
+
+  const all = [
+    ...state.entry.map(e => ({...e, _type: 'entry' })),
+    ...state.resigned.map(r => ({...r, _type: 'resigned' }))
+  ].filter(e => {
+    if (deptFilter && e.dept !== deptFilter) return false;
+    if (channelFilter && e.source !== channelFilter) return false;
+    return true;
+  });
+
+  // dept breakdown
+  const grid = document.getElementById('detailGrid');
+  const deptCounts = {};
+  depts.forEach(d => { deptCounts[d] = { entry: 0, resigned: 0, total: 0 }; });
+  all.forEach(e => {
+    if (e.dept && deptCounts[e.dept]) {
+      deptCounts[e.dept][e._type === 'entry' ? 'entry' : 'resigned']++;
+      deptCounts[e.dept].total++;
+    }
+  });
+
+  grid.innerHTML = depts.map(d => {
+    const data = deptCounts[d];
+    const pct = data.total > 0 ? (data.entry / data.total * 100) : 0;
+    return `<div class="summary-card">
+      <h4>${d}</h4>
+      <div class="summary-list">
+        <div class="summary-list-item"><span class="name">在职</span><span class="val" style="color:var(--green)">${data.entry}</span></div>
+        <div class="summary-list-item"><span class="name">离职</span><span class="val" style="color:var(--red)">${data.resigned}</span></div>
+        <div class="summary-list-item"><span class="name">合计</span><span class="val">${data.total}</span></div>
+      </div>
+      <div class="bar-fill"><div class="bar-fill-inner" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  // table
+  const tbody = document.getElementById('detailBody');
+  if (!all.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:32px;">暂无数据</td></tr>';
+    return;
+  }
+  tbody.innerHTML = all.map(e => {
+    const deptTag = deptTagHtml(e.dept);
+    const status = e._type === 'entry'
+      ? '<span style="color:var(--green);font-size:11px;font-weight:700;">在职</span>'
+      : '<span style="color:var(--red);font-size:11px;font-weight:700;">离职</span>';
+    return `<tr>
+      <td><b>${e.name}</b></td>
+      <td>${e.position || '-'}</td>
+      <td>-</td>
+      <td>${deptTag}</td>
+      <td>${e.source || '-'}</td>
+      <td>${e.salary || '-'}</td>
+      <td>${e.score || '-'}</td>
+      <td>${e.date || e.entryDate || '-'}</td>
+      <td>${status}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── HELPERS ──
+function deptTagHtml(dept) {
+  const map = {
+    '技术中心': 'tag-tech',
+    '运营中心': 'tag-ops',
+    '渠道中心': 'tag-bd',
+    '商务中心': 'tag-bd',
+    '游戏平台': 'tag-game',
+    '效能中心': 'tag-agent'
+  };
+  const cls = map[dept] || 'tag-tech';
+  return `<span class="tag ${cls}">${dept || '-'}</span>`;
+}
+
+function downloadCSV(content, filename) {
+  const blob = new Blob(['\ufeff'+content], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'entry') renderEntry();
+  if (id === 'resigned') renderResigned();
+  if (id === 'detail') renderDetail();
+}
+
+// init
+renderEntry();
+renderResigned();
+renderDetail();
+</script>
+</body>
+</html>
